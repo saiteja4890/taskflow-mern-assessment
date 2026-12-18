@@ -1,0 +1,23 @@
+{
+  "name": "TaskFlow MERN Development",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "frigga.code0"
+      ]
+    }
+  },
+  "forwardPorts": [5000, 5173],
+  "portsAttributes": {
+    "5000": {
+      "label": "TaskFlow API",
+      "onAutoForward": "notify"
+    },
+    "5173": {
+      "label": "TaskFlow Web App",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "postCreateCommand": "cd server && npm install && cd ../client && npm install"
+}
